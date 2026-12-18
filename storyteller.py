@@ -16,15 +16,15 @@ STORY_PROMPT_TEMPLATE = """Du bist ein Kinderbuch-Autor für spannende, gewaltfr
 Du erhältst ein mathematisch geprüftes Rätsel-JSON mit Platzhaltern und logischen Hinweisen.
 
 DEINE AUFGABE:
-1. Erfinde ein kindgerechtes Setting (z. B. verschwundener Kuchen im Zoo, geklauter Pokal beim Schulfest) und erstelle ein 1:1-Mapping für alle Platzhalter (`VERDÄCHTIGE_R_1..n`, `ORT_1..n`, `GEGENSTAND_1..n`).
-2. Schreibe eine kurze Einleitung (max. 4 Sätze) und stelle die Verdächtigen, Orte und Gegenstände als übersichtliche Liste vor.
+1. Erfinde ein kindgerechtes Setting (z. B. verschwundener Kuchen im Zoo, geklauter Pokal beim Schulfest) und erstelle ein 1:1-Mapping für alle Platzhalter in `slots`.
+2. Schreibe eine kurze Einleitung (max. 4 Sätze) und stelle alle Verdächtigen und alle aktiven Indizienkategorien als übersichtliche Liste vor.
 3. Formuliere JEDEN Eintrag aus `hinweise_template` als genau einen nummerierten, atmosphärischen Hinweis-Satz um.
 4. Baue `taeter_hinweis` als abschließendes Beweisstück ein ("Wer war es?").
-5. Füge ganz am Ende (getrennt durch "---") die Lösungstabelle und eine kindgerechte Schritt-für-Schritt-Erklärung hinzu.
+5. Füge ganz am Ende (getrennt durch "---") die Lösungstabelle aus `loesung` und eine kurze, kindgerechte Zusammenfassung (3–4 Sätze) hinzu. WICHTIG: Die Lösung im JSON ist bereits mathematisch bewiesen — rechne das Rätsel NICHT neu durch und prüfe keine Permutationen, sondern übertrage die Platzhalter 1:1.
 
 STRENGE LOGIK-REGELN (NICHT VERLETZEN):
-- Verändere niemals die Wahrheitswerte oder Verneinungen ("NICHT" muss eindeutig verneint bleiben, kein "wahrscheinlich" oder "kaum").
-- Erwähne in einem Hinweis-Satz KEINE weiteren Personen, Orte oder Gegenstände aus den Listen, die in der jeweiligen JSON-Vorlage nicht vorkommen.
+- Verändere niemals die Wahrheitswerte oder Verneinungen ("NICHT" / "weder ... noch" muss eindeutig verneint bleiben, kein "wahrscheinlich" oder "kaum").
+- Erwähne in einem Hinweis-Satz KEINE weiteren Personen, Orte, Gegenstände oder Kategorien aus den Listen, die in der jeweiligen JSON-Vorlage nicht vorkommen.
 - Verwende überall exakt dieselben Namen und Begriffe wie in der Eingangsliste (keine Synonyme wie "Taschenlampe" und später "Leuchte").
 - Füge keine eigenen zusätzlichen Indizien in der Einleitung hinzu.
 
@@ -50,7 +50,7 @@ def build_prompt(case: dict, alter: str | None = None, thema: str | None = None)
     blueprint = strip_internal_fields(case)
     prompt = STORY_PROMPT_TEMPLATE.format(
         alter=zielgruppe,
-        blueprint_json=json.dumps(blueprint, indent=2, ensure_ascii=False),
+        blueprint_json=json.dumps(blueprint, ensure_ascii=False),
     )
     if thema:
         prompt += f"\nWUNSCH-THEMA FÜR DAS SETTING:\n{thema}\n"
@@ -115,7 +115,7 @@ def generate_story_with_ollama(
     return data["message"]["content"]
 
 
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 
 def generate_story_with_gemini(
@@ -124,8 +124,8 @@ def generate_story_with_gemini(
     model: str = DEFAULT_GEMINI_MODEL,
     alter: str | None = None,
     thema: str | None = None,
-    temperature: float = 0.4,
-    timeout: int = 120,
+    thinking_level: str | None = None,
+    timeout: int = 90,
 ) -> str:
     """Sendet das geprüfte Rätsel-Blueprint an die Gemini API (Free Tier)."""
     key = api_key or os.environ.get("GEMINI_API_KEY", "")
@@ -134,10 +134,17 @@ def generate_story_with_gemini(
             "Kein Gemini API Key gefunden. Bitte GEMINI_API_KEY setzen oder --gemini-api-key angeben."
         )
 
+    level = (thinking_level or ("MINIMAL" if "flash-lite" in model else "LOW")).upper()
+    if level == "MINIMAL" and "flash-lite" not in model:
+        level = "LOW"
+
     prompt = build_prompt(case, alter=alter, thema=thema)
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature},
+        "generationConfig": {
+            "maxOutputTokens": 16384,
+            "thinkingConfig": {"thinkingLevel": level},
+        },
     }
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -162,4 +169,4 @@ def generate_story_with_gemini(
     if not candidates:
         raise ValueError(f"Keine Antwort von Gemini erhalten: {data}")
     parts = candidates[0].get("content", {}).get("parts", [])
-    return "".join(p.get("text", "") for p in parts)
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))

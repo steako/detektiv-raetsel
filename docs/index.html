@@ -51,13 +51,13 @@
     <header class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--border)]">
       <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-lg font-semibold tracking-tight text-[var(--foreground)]">Detektiv-Rätsel · Logiksetup</h1>
+          <h1 class="text-lg font-semibold tracking-tight text-[var(--foreground)]">Detektiv-Rätsel · Studio</h1>
           <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-            Stufe 1 · Deterministisch
+            Stufe 1 &amp; 2 · Logik + Story
           </span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Exakter Multi-Kategorie-Solver, Minimalitäts-Pruning und Anti-Spoiler-Sperre – ohne Storytelling.
+          Exakter Multi-Kategorie-Solver, Minimalitäts-Pruning, Anti-Spoiler-Sperre &amp; Gemini Storytelling.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -250,7 +250,7 @@
               </p>
             </div>
             <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-              Gemini API (Free Tier)
+              Gemini API (Direct Fetch)
             </span>
           </div>
 
@@ -266,13 +266,12 @@
             </div>
 
             <div class="space-y-1.5">
-              <label for="gemini-model" class="block text-xs text-[var(--muted-foreground)]">Gemini-Modell (Free Tier)</label>
+              <label for="gemini-model" class="block text-xs text-[var(--muted-foreground)]">Gemini-Modell</label>
               <select id="gemini-model" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-xs">
-                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 Hydrogen · Empfohlen · Free Tier)</option>
+                <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite (Schnellstes Free-Tier · Empfohlen)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 Hydrogen · Hohe Qualität · Free Tier)</option>
                 <option value="gemini-3.8-flash">gemini-3.8-flash (Gemini 3.8 Flash · Free Tier)</option>
-                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Gemini 3.5 Flash-Lite · Schnell · Free Tier)</option>
-                <option value="gemini-4-neon">gemini-4-neon (Gemini 4 Neon · Frontier)</option>
-                <option value="gemini-2.5-flash">gemini-2.5-flash (Legacy · Free Tier)</option>
+                <option value="gemini-4-neon">gemini-4-neon (Gemini 4 Neon · Nur Paid Tier)</option>
               </select>
             </div>
           </div>
@@ -289,14 +288,50 @@
             <div class="space-y-1.5">
               <label for="gemini-thinking" class="block text-xs text-[var(--muted-foreground)]">Denkzeit / Tempo</label>
               <select id="gemini-thinking" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-xs">
-                <option value="low" selected>Schnell (wenig Thinking · Empfohlen)</option>
+                <option value="minimal" selected>Ultraschnell (Minimal / Low · Empfohlen)</option>
+                <option value="low">Schnell (Low Thinking)</option>
                 <option value="medium">Ausgewogen (Medium Thinking)</option>
-                <option value="default">Modell-Standard (kann länger dauern)</option>
+                <option value="default">Modell-Standard (High · langsam)</option>
               </select>
             </div>
             <div class="space-y-1.5">
               <label for="story-theme" class="block text-xs text-[var(--muted-foreground)]">Wunsch-Thema (optional)</label>
               <input id="story-theme" type="text" placeholder="z. B. Kuchen im Zoo" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <!-- Zuverlässigkeits- & Diagnose-Optionen -->
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label for="gemini-transport" class="block text-xs text-[var(--muted-foreground)]">Übertragungsmodus</label>
+                <select id="gemini-transport" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 text-xs">
+                  <option value="sse" selected>Live-Stream (SSE · Standard)</option>
+                  <option value="unary">Standard-Request (ohne Stream · stabiler bei Abbrüchen)</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="gemini-timeout" class="block text-xs text-[var(--muted-foreground)]">Watchdog-Timeout (ohne Antwort)</label>
+                <select id="gemini-timeout" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 text-xs">
+                  <option value="30">30s Inaktivitäts-Timeout</option>
+                  <option value="45" selected>45s Inaktivitäts-Timeout · Empfohlen</option>
+                  <option value="90">90s Inaktivitäts-Timeout</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 pt-1 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+                <input id="gemini-auto-fallback" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Auto-Fallback bei Timeout/429/503</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+                <input id="gemini-include-thoughts" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Modell-Gedanken live anzeigen</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+                <input id="story-detailed-explanation" type="checkbox" class="accent-[var(--primary)]" />
+                <span>Ausführliche Schritt-für-Schritt-Lösung (mehr Denkzeit)</span>
+              </label>
             </div>
           </div>
 
@@ -307,6 +342,9 @@
               </button>
               <button id="btn-abort-story" type="button" class="hidden px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--error)] hover:opacity-90 transition cursor-pointer">
                 Abbrechen
+              </button>
+              <button id="btn-test-gemini" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                API &amp; Modell testen
               </button>
               <button id="btn-copy-prompt" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
                 Prompt kopieren
@@ -320,8 +358,40 @@
             </div>
           </div>
 
+          <!-- Live-Telemetrie-Leiste -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Phase</div>
+              <div id="kpi-phase" class="text-xs font-mono font-semibold text-[var(--foreground)] truncate mt-0.5">Bereit</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Laufzeit</div>
+              <div id="kpi-elapsed" class="text-xs font-mono font-semibold tabular-nums text-[var(--foreground)] mt-0.5">0.0s</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Erstes Signal</div>
+              <div id="kpi-ttft" class="text-xs font-mono font-semibold tabular-nums text-[var(--foreground)] mt-0.5">–</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Stream</div>
+              <div id="kpi-stream" class="text-xs font-mono font-semibold tabular-nums text-[var(--foreground)] truncate mt-0.5">0 Chunks · 0 Z.</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Tokens (in/th/out)</div>
+              <div id="kpi-tokens" class="text-xs font-mono font-semibold tabular-nums text-[var(--foreground)] truncate mt-0.5">–</div>
+            </div>
+          </div>
+
           <div id="story-status" class="text-xs text-[var(--muted-foreground)]"></div>
-          <div id="story-error" role="alert" class="hidden p-3 rounded-lg border text-xs" style="border-color:var(--error);color:var(--error)"></div>
+          <div id="story-error" role="alert" class="hidden p-3 rounded-lg border text-xs space-y-1" style="border-color:var(--error);color:var(--error)"></div>
+
+          <!-- Einklappbare Modell-Gedanken (Live) -->
+          <details id="story-thoughts-wrap" class="hidden rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+            <summary class="text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
+              Modell-Gedanken (Live · <span id="story-thoughts-chars">0</span> Zeichen)
+            </summary>
+            <pre id="story-thoughts" class="mt-2 text-xs whitespace-pre-wrap font-mono leading-relaxed text-[var(--muted-foreground)] max-h-48 overflow-y-auto"></pre>
+          </details>
 
           <div id="story-output-wrap" class="hidden space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -340,13 +410,18 @@
 
           <!-- KI-Schnittstellen-Log -->
           <details open class="pt-3 border-t border-[var(--border)] space-y-2">
-            <summary class="flex items-center justify-between text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">
+            <summary class="flex items-center justify-between gap-2 text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">
               <span>KI-Schnittstellen-Log (Live-Diagnose)</span>
-              <button id="btn-clear-log" type="button" class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
-                Log leeren
-              </button>
+              <span class="flex items-center gap-1.5">
+                <button id="btn-copy-log" type="button" class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Log kopieren
+                </button>
+                <button id="btn-clear-log" type="button" class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                  Log leeren
+                </button>
+              </span>
             </summary>
-            <div id="ai-log-list" class="mt-2 bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 font-mono text-xs space-y-1 max-h-56 overflow-y-auto text-[var(--muted-foreground)]">
+            <div id="ai-log-list" class="mt-2 bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 font-mono text-xs space-y-1 max-h-64 overflow-y-auto text-[var(--muted-foreground)]">
               <div>Noch keine API-Anfrage gesendet.</div>
             </div>
           </details>
@@ -1494,10 +1569,50 @@
       URL.revokeObjectURL(url);
     });
 
+    const GEMINI_MODEL_CONFIG = {
+      "gemini-3.5-flash-lite": {
+        freeTier: true,
+        levels: ["MINIMAL", "LOW", "MEDIUM", "HIGH"],
+        fallbackForMinimal: "MINIMAL",
+      },
+      "gemini-4-hydrogen": {
+        freeTier: true,
+        levels: ["LOW", "MEDIUM", "HIGH", "XHIGH"],
+        fallbackForMinimal: "LOW",
+      },
+      "gemini-3.8-flash": {
+        freeTier: true,
+        levels: ["LOW", "MEDIUM", "HIGH"],
+        fallbackForMinimal: "LOW",
+      },
+      "gemini-4-neon": {
+        freeTier: false,
+        levels: ["LOW", "MEDIUM", "HIGH", "XHIGH"],
+        fallbackForMinimal: "LOW",
+      },
+    };
+
+    const FREE_TIER_FALLBACK_ORDER = [
+      "gemini-3.5-flash-lite",
+      "gemini-3.8-flash",
+      "gemini-4-hydrogen",
+    ];
+
+    function sanitizeErrorText(str) {
+      return String(str || "")
+        .replace(/([?&]key=)[^&\s"']+/gi, "$1***")
+        .replace(/AIza[0-9A-Za-z_-]{10,}/g, "AIza***");
+    }
+
     function buildStoryPrompt() {
       const blueprint = buildBlueprint();
       const alter = document.getElementById("story-age").value || "8–10";
       const thema = document.getElementById("story-theme").value.trim();
+      const detailed = document.getElementById("story-detailed-explanation").checked;
+
+      const step5 = detailed
+        ? '5. Füge ganz am Ende (getrennt durch "---") die Lösungstabelle aus `loesung` und eine kindgerechte Schritt-für-Schritt-Erklärung hinzu (nutze die vorgegebene Lösung direkt, ohne alle Möglichkeiten neu durchzurechnen).'
+        : '5. Füge ganz am Ende (getrennt durch "---") die Lösungstabelle aus `loesung` und eine kurze, kindgerechte Zusammenfassung (3–4 Sätze) hinzu. WICHTIG: Die Lösung im JSON ist bereits mathematisch bewiesen — rechne das Rätsel NICHT neu durch und prüfe keine Permutationen, sondern übertrage die Platzhalter 1:1.';
 
       let prompt = `Du bist ein Kinderbuch-Autor für spannende, gewaltfreie Detektiv-Rätsel (Zielgruppe: ${alter} Jahre).
 Du erhältst ein mathematisch geprüftes Rätsel-JSON mit Platzhaltern und logischen Hinweisen.
@@ -1507,7 +1622,7 @@ DEINE AUFGABE:
 2. Schreibe eine kurze Einleitung (max. 4 Sätze) und stelle alle Verdächtigen und alle aktiven Indizienkategorien (\`aktive_kategorien\`) als übersichtliche Liste vor.
 3. Formuliere JEDEN Eintrag aus \`hinweise_template\` als genau einen nummerierten, atmosphärischen Hinweis-Satz um.
 4. Baue \`taeter_hinweis\` als abschließendes Beweisstück ein ("Wer war es?").
-5. Füge ganz am Ende (getrennt durch "---") die Lösungstabelle und eine kindgerechte Schritt-für-Schritt-Erklärung hinzu.
+${step5}
 
 STRENGE LOGIK-REGELN (NICHT VERLETZEN):
 - Verändere niemals die Wahrheitswerte oder Verneinungen ("NICHT" / "weder ... noch" muss eindeutig verneint bleiben, kein "wahrscheinlich" oder "kaum").
@@ -1516,12 +1631,169 @@ STRENGE LOGIK-REGELN (NICHT VERLETZEN):
 - Füge keine eigenen zusätzlichen Indizien in der Einleitung hinzu.
 
 HIER IST DAS RÄTSEL-JSON:
-${JSON.stringify(blueprint, null, 2)}
+${JSON.stringify(blueprint)}
 `;
       if (thema) {
         prompt += `\nWUNSCH-THEMA FÜR DAS SETTING:\n${thema}\n`;
       }
       return prompt;
+    }
+
+    function buildGeminiPayload(model, prompt, thinkingMode, includeThoughts) {
+      const cfg = GEMINI_MODEL_CONFIG[model] || {
+        freeTier: true,
+        levels: ["LOW", "MEDIUM", "HIGH"],
+        fallbackForMinimal: "LOW",
+      };
+
+      const generationConfig = {
+        maxOutputTokens: 16384,
+      };
+
+      let resolvedLevel = null;
+      let mappedNote = null;
+
+      if (thinkingMode === "minimal") {
+        resolvedLevel = cfg.fallbackForMinimal;
+        if (resolvedLevel !== "MINIMAL") {
+          mappedNote = `${model} unterstützt kein MINIMAL -> automatisch auf ${resolvedLevel} umgestellt`;
+        }
+      } else if (thinkingMode === "low" || thinkingMode === "medium" || thinkingMode === "high") {
+        resolvedLevel = thinkingMode.toUpperCase();
+      }
+
+      if (resolvedLevel || includeThoughts) {
+        generationConfig.thinkingConfig = {};
+        if (resolvedLevel) {
+          generationConfig.thinkingConfig.thinkingLevel = resolvedLevel;
+        }
+        if (includeThoughts) {
+          generationConfig.thinkingConfig.includeThoughts = true;
+        }
+      }
+
+      return {
+        payload: {
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig,
+        },
+        resolvedLevel,
+        mappedNote,
+      };
+    }
+
+    function diagnoseGeminiError({ status = 0, message = "", code = "", finishReason = "", model = "", transport = "sse" }) {
+      const cleanMsg = sanitizeErrorText(message);
+      const lower = cleanMsg.toLowerCase();
+
+      if (code === "USER_ABORT") {
+        return {
+          title: "Manuell abgebrochen",
+          advice: "Die Anfrage wurde von dir gestoppt.",
+          retryable: false,
+        };
+      }
+      if (code === "CONNECT_TIMEOUT") {
+        return {
+          title: `Keine erste Antwort von ${model} (Connect/Thinking-Timeout)`,
+          advice:
+            "Der Gemini-Server hat innerhalb des Watchdog-Limits kein erstes Byte geliefert (häufig bei hoher Thinking-Stufe oder Free-Tier-Stau). Empfehlung: 'gemini-3.5-flash-lite' mit 'Ultraschnell' oder Übertragungsmodus 'Standard-Request (ohne Stream)' wählen.",
+          retryable: true,
+        };
+      }
+      if (code === "STALL_TIMEOUT") {
+        return {
+          title: `Stream von ${model} ist eingefroren (Inaktivitäts-Timeout)`,
+          advice:
+            "Die Verbindung ist mitten in der Antwort eingeschlafen (kein neuer Chunk innerhalb des Timeouts). Empfehlung: 'Standard-Request (ohne Stream)' nutzen oder 'gemini-3.5-flash-lite' wählen.",
+          retryable: true,
+        };
+      }
+      if (code === "TOTAL_TIMEOUT") {
+        return {
+          title: `Gesamt-Zeitlimit überschritten (${model})`,
+          advice:
+            "Die Generierung dauerte zu lange. Deaktiviere 'Ausführliche Schritt-für-Schritt-Lösung' oder wechsle auf 'gemini-3.5-flash-lite' + 'Ultraschnell'.",
+          retryable: true,
+        };
+      }
+      if (status === 429) {
+        return {
+          title: "Free-Tier Rate-Limit erreicht (HTTP 429)",
+          advice:
+            "Zu viele Anfragen oder Tokens pro Minute/Tag für dieses Modell im Free Tier. Warte 30–60 Sekunden oder wechsle auf 'gemini-3.5-flash-lite'.",
+          retryable: true,
+        };
+      }
+      if (status === 500 || status === 502 || status === 503 || status === 504) {
+        return {
+          title: `Google-Server vorübergehend überlastet (HTTP ${status})`,
+          advice:
+            "Kurzfristiger Engpass auf den Gemini-Servern. Ein Auto-Fallback oder erneuter Versuch in wenigen Sekunden behebt dies meist.",
+          retryable: true,
+        };
+      }
+      if (status === 401 || status === 403) {
+        const paidHint =
+          model === "gemini-4-neon"
+            ? " Hinweis: 'gemini-4-neon' ist nicht im kostenlosen Free Tier verfügbar."
+            : "";
+        return {
+          title: `Zugriff verweigert (HTTP ${status})`,
+          advice: `API Key ungültig, widerrufen oder für dieses Modell nicht freigeschaltet.${paidHint} Prüfe deinen Key unter aistudio.google.com/apikey.`,
+          retryable: false,
+        };
+      }
+      if (status === 404) {
+        return {
+          title: `Modell '${model}' nicht gefunden (HTTP 404)`,
+          advice: "Diese Modell-ID steht für deinen Key oder Endpunkt nicht zur Verfügung. Wähle 'gemini-3.5-flash-lite' oder 'gemini-4-hydrogen'.",
+          retryable: false,
+        };
+      }
+      if (status === 400) {
+        return {
+          title: "Ungültige Anfrage / Parameter (HTTP 400)",
+          advice: `Die API hat die Anfrage abgelehnt (${cleanMsg || "Bad Request"}). Prüfe das API-Key-Format und die Modell-Einstellungen.`,
+          retryable: false,
+        };
+      }
+      if (finishReason === "MAX_TOKENS") {
+        return {
+          title: "Token-Limit erreicht (MAX_TOKENS)",
+          advice:
+            "Denkprozess und Text haben das Token-Budget ausgeschöpft. Reduziere die Denkzeit auf 'Ultraschnell' / 'Schnell' oder deaktiviere die ausführliche Lösung.",
+          retryable: false,
+        };
+      }
+      if (finishReason === "SAFETY" || finishReason === "RECITATION" || finishReason === "PROHIBITED_CONTENT") {
+        return {
+          title: `Antwort durch Inhaltsfilter gestoppt (${finishReason})`,
+          advice: "Passe das Wunsch-Thema oder die eigenen Begriffe leicht an und versuche es erneut.",
+          retryable: false,
+        };
+      }
+      if (
+        lower.includes("failed to fetch") ||
+        lower.includes("network") ||
+        lower.includes("err_http2") ||
+        lower.includes("body stream") ||
+        lower.includes("load failed")
+      ) {
+        return {
+          title: "Netzwerk- oder Stream-Abbruch im Browser",
+          advice:
+            transport === "sse"
+              ? "Der Browser-Stream (HTTP/2 SSE) wurde durch WLAN-Wechsel, Proxy, Adblocker oder Tab-Ruhezustand unterbrochen. Stelle auf 'Standard-Request (ohne Stream)' um."
+              : "Keine Verbindung zu generativelanguage.googleapis.com. Prüfe Internetverbindung, VPN oder Adblocker.",
+          retryable: true,
+        };
+      }
+      return {
+        title: `Unerwarteter Fehler${status ? ` (HTTP ${status})` : ""}`,
+        advice: cleanMsg || "Unbekannter Fehler bei der Gemini-Anfrage.",
+        retryable: false,
+      };
     }
 
     let currentStoryAbort = null;
@@ -1535,11 +1807,13 @@ ${JSON.stringify(blueprint, null, 2)}
       const now = new Date();
       const ts = now.toTimeString().split(" ")[0] + "." + String(now.getMilliseconds()).padStart(3, "0");
       const row = document.createElement("div");
+      const tagMap = { err: "ERR ", ok: "OK  ", warn: "WARN", info: "INFO" };
+      const tag = tagMap[tone] || "INFO";
       if (tone === "err") row.style.color = "var(--error)";
       else if (tone === "ok") row.style.color = "var(--success)";
       else if (tone === "warn") row.style.color = "var(--warning)";
       else row.style.color = "var(--foreground)";
-      row.textContent = `[${ts}] ${msg}`;
+      row.textContent = `[${ts}] [${tag}] ${sanitizeErrorText(msg)}`;
       list.appendChild(row);
       list.scrollTop = list.scrollHeight;
     }
@@ -1564,78 +1838,172 @@ ${JSON.stringify(blueprint, null, 2)}
       }
     }
 
-    async function generateStoryWithGemini() {
-      const apiKeyInput = document.getElementById("gemini-api-key");
-      const apiKey = apiKeyInput.value.trim();
-      const model = document.getElementById("gemini-model").value;
-      const thinkingMode = document.getElementById("gemini-thinking").value;
-      const statusEl = document.getElementById("story-status");
+    function updateTelemetry({ phase, elapsed, ttft, chunks, chars, usage } = {}) {
+      if (phase !== undefined) document.getElementById("kpi-phase").textContent = phase;
+      if (elapsed !== undefined) document.getElementById("kpi-elapsed").textContent = elapsed;
+      if (ttft !== undefined) document.getElementById("kpi-ttft").textContent = ttft;
+      if (chunks !== undefined || chars !== undefined) {
+        document.getElementById("kpi-stream").textContent = `${chunks ?? 0} Chunks · ${chars ?? 0} Z.`;
+      }
+      if (usage !== undefined) {
+        if (!usage) {
+          document.getElementById("kpi-tokens").textContent = "–";
+        } else {
+          const i = usage.promptTokenCount ?? "?";
+          const t = usage.thoughtsTokenCount ?? 0;
+          const o = usage.candidatesTokenCount ?? "?";
+          document.getElementById("kpi-tokens").textContent = `${i} / ${t} / ${o}`;
+        }
+      }
+    }
+
+    function showDiagnosisBox(diag, rawDetail, isWarning = false) {
       const errEl = document.getElementById("story-error");
-      const outWrap = document.getElementById("story-output-wrap");
-      const outEl = document.getElementById("story-output");
-      const btn = document.getElementById("btn-generate-story");
-      const abortBtn = document.getElementById("btn-abort-story");
-      const timerEl = document.getElementById("story-timer");
+      errEl.innerHTML = "";
+      errEl.style.borderColor = isWarning ? "var(--warning)" : "var(--error)";
+      errEl.style.color = isWarning ? "var(--warning)" : "var(--error)";
 
-      errEl.classList.add("hidden");
-      errEl.textContent = "";
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "font-semibold";
+      titleDiv.textContent = diag.title;
 
-      if (!apiKey) {
-        errEl.textContent = "Bitte gib zuerst deinen kostenlosen Gemini API Key ein (von aistudio.google.com/apikey).";
-        errEl.classList.remove("hidden");
-        setStoryStateBadge("Kein Key", "err");
-        return;
+      const adviceDiv = document.createElement("div");
+      adviceDiv.className = "text-[var(--foreground)]";
+      adviceDiv.textContent = diag.advice;
+
+      errEl.appendChild(titleDiv);
+      errEl.appendChild(adviceDiv);
+
+      if (rawDetail && rawDetail !== diag.advice) {
+        const rawDiv = document.createElement("div");
+        rawDiv.className = "font-mono text-[var(--muted-foreground)] pt-1";
+        rawDiv.textContent = `Technisches Detail: ${sanitizeErrorText(rawDetail).slice(0, 300)}`;
+        errEl.appendChild(rawDiv);
+      }
+      errEl.classList.remove("hidden");
+    }
+
+    function sleepWithSignal(ms, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal && signal.aborted) {
+          const err = new Error("Abgebrochen");
+          err.code = "USER_ABORT";
+          reject(err);
+          return;
+        }
+        const id = setTimeout(() => {
+          if (signal) signal.removeEventListener("abort", onAbort);
+          resolve();
+        }, ms);
+        function onAbort() {
+          clearTimeout(id);
+          const err = new Error("Abgebrochen");
+          err.code = "USER_ABORT";
+          reject(err);
+        }
+        if (signal) signal.addEventListener("abort", onAbort, { once: true });
+      });
+    }
+
+    async function executeGeminiRequest({
+      apiKey,
+      model,
+      prompt,
+      thinkingMode,
+      includeThoughts,
+      transport,
+      idleTimeoutSec,
+      externalSignal,
+      onPhase,
+      onThoughtChunk,
+      onTextChunk,
+      onMetrics,
+      _retriedWithoutThoughts = false,
+    }) {
+      const { payload, resolvedLevel, mappedNote } = buildGeminiPayload(
+        model,
+        prompt,
+        thinkingMode,
+        includeThoughts
+      );
+
+      if (mappedNote) {
+        appendAiLog(mappedNote, "warn");
       }
 
-      try {
-        localStorage.setItem("gemini_api_key", apiKey);
-      } catch (_) {}
+      const endpoint = transport === "sse" ? "streamGenerateContent?alt=sse" : "generateContent";
+      const sep = endpoint.includes("?") ? "&" : "?";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${endpoint}${sep}key=${encodeURIComponent(apiKey)}`;
 
-      const prompt = buildStoryPrompt();
-      const generationConfig = {
-        temperature: 0.4,
-        maxOutputTokens: 4096,
+      appendAiLog(
+        `POST v1beta/models/${model}:${endpoint} (Prompt: ${prompt.length} Z., Thinking: ${resolvedLevel || "DEFAULT"}, includeThoughts: ${includeThoughts})`
+      );
+
+      const innerAbort = new AbortController();
+      let abortReason = "";
+      let receivedAnyBytes = false;
+      let currentPhase = "Verbinde";
+      const reqStart = performance.now();
+      let lastActivity = reqStart;
+      let lastHeartbeatLog = reqStart;
+
+      const onExternalAbort = () => {
+        abortReason = "USER_ABORT";
+        innerAbort.abort();
       };
-      if (thinkingMode !== "default") {
-        if (model.startsWith("gemini-2.5")) {
-          generationConfig.thinkingConfig = { thinkingBudget: thinkingMode === "low" ? 0 : 1024 };
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          onExternalAbort();
         } else {
-          generationConfig.thinkingConfig = { thinkingLevel: thinkingMode.toUpperCase() };
+          externalSignal.addEventListener("abort", onExternalAbort, { once: true });
         }
       }
 
-      const payload = {
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig,
+      let idleTimer = null;
+      const resetIdleTimer = () => {
+        lastActivity = performance.now();
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          abortReason = receivedAnyBytes ? "STALL_TIMEOUT" : "CONNECT_TIMEOUT";
+          innerAbort.abort();
+        }, idleTimeoutSec * 1000);
       };
+      resetIdleTimer();
 
-      currentStoryAbort = new AbortController();
-      const startTime = performance.now();
-      timerEl.textContent = "0.0s";
-      clearInterval(storyTimerInterval);
-      storyTimerInterval = setInterval(() => {
-        timerEl.textContent = ((performance.now() - startTime) / 1000).toFixed(1) + "s";
-      }, 100);
+      const totalTimeoutSec = Math.max(120, idleTimeoutSec * 2);
+      const totalTimer = setTimeout(() => {
+        abortReason = "TOTAL_TIMEOUT";
+        innerAbort.abort();
+      }, totalTimeoutSec * 1000);
 
-      btn.disabled = true;
-      btn.classList.add("opacity-60");
-      abortBtn.classList.remove("hidden");
-      outEl.textContent = "";
-      outWrap.classList.remove("hidden");
+      const heartbeatTimer = setInterval(() => {
+        const now = performance.now();
+        if (now - lastActivity >= 9500 && now - lastHeartbeatLog >= 9500) {
+          lastHeartbeatLog = now;
+          const waitSec = ((now - lastActivity) / 1000).toFixed(0);
+          appendAiLog(`Warte seit ${waitSec}s auf ${model} (${currentPhase} · noch kein neuer Chunk)...`, "warn");
+        }
+      }, 2000);
 
-      setStoryStateBadge("Verbinde...", "active");
-      statusEl.textContent = `Sende Anfrage an ${model} (Streaming)...`;
-      appendAiLog(`POST v1beta/models/${model}:streamGenerateContent?alt=sse (Prompt: ${prompt.length} Zeichen, Thinking: ${thinkingMode})`);
+      let chunkCount = 0;
+      let textChars = 0;
+      let thoughtChars = 0;
+      let ttftStr = "–";
+      let lastUsage = null;
+      let lastFinishReason = null;
+      let blockReason = null;
 
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+        if (onPhase) onPhase("Verbinde...");
         const resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
-          signal: currentStoryAbort.signal,
+          signal: innerAbort.signal,
         });
 
+        receivedAnyBytes = true;
+        resetIdleTimer();
         appendAiLog(`HTTP-Status: ${resp.status} ${resp.statusText}`, resp.ok ? "ok" : "err");
 
         if (!resp.ok) {
@@ -1645,108 +2013,585 @@ ${JSON.stringify(blueprint, null, 2)}
             const parsed = JSON.parse(errText);
             errMsg = parsed?.error?.message || errMsg;
           } catch (_) {}
-          appendAiLog(`Fehler-Details: ${errText.slice(0, 300)}`, "err");
-          throw new Error(errMsg);
+
+          // Einmaliger Fallback falls das Modell includeThoughts nicht akzeptiert
+          if (
+            !_retriedWithoutThoughts &&
+            includeThoughts &&
+            resp.status === 400 &&
+            /includethoughts|include_thoughts/i.test(errMsg)
+          ) {
+            appendAiLog("includeThoughts von diesem Modell abgelehnt -> erneuter Versuch ohne Gedanken-Stream.", "warn");
+            clearTimeout(idleTimer);
+            clearTimeout(totalTimer);
+            clearInterval(heartbeatTimer);
+            if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+            return await executeGeminiRequest({
+              apiKey,
+              model,
+              prompt,
+              thinkingMode,
+              includeThoughts: false,
+              transport,
+              idleTimeoutSec,
+              externalSignal,
+              onPhase,
+              onThoughtChunk,
+              onTextChunk,
+              onMetrics,
+              _retriedWithoutThoughts: true,
+            });
+          }
+
+          const err = new Error(sanitizeErrorText(errMsg));
+          err.status = resp.status;
+          err.rawDetail = sanitizeErrorText(errText);
+          throw err;
         }
 
-        setStoryStateBadge("Streamt...", "active");
-        statusEl.textContent = `${model} antwortet live...`;
+        const handleParts = (cand, usageMetadata, feedback) => {
+          if (feedback?.blockReason) blockReason = feedback.blockReason;
+          if (cand?.finishReason) lastFinishReason = cand.finishReason;
+          if (usageMetadata) lastUsage = usageMetadata;
 
-        const reader = resp.body.getReader();
-        const decoder = new TextDecoder("utf-8");
-        let buffer = "";
-        let chunkCount = 0;
-        let thoughtChars = 0;
-        let lastUsage = null;
-        let lastFinishReason = null;
+          const parts = cand?.content?.parts || [];
+          for (const part of parts) {
+            if (part.thought) {
+              const t = part.text || "";
+              if (t) {
+                thoughtChars += t.length;
+                if (onThoughtChunk) onThoughtChunk(t, thoughtChars);
+                if (currentPhase !== "Denkt (Thoughts)..." && currentPhase !== "Streamt Text...") {
+                  currentPhase = "Denkt (Thoughts)...";
+                  if (onPhase) onPhase(currentPhase);
+                }
+              }
+            } else if (part.text) {
+              textChars += part.text.length;
+              if (onTextChunk) onTextChunk(part.text, textChars);
+              if (currentPhase !== "Streamt Text...") {
+                currentPhase = "Streamt Text...";
+                if (onPhase) onPhase(currentPhase);
+              }
+            }
+          }
+        };
 
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
+        if (transport === "unary") {
+          currentPhase = "Warte auf Antwort (Standard-Request)";
+          if (onPhase) onPhase("Lädt Antwort...");
+          const data = await resp.json();
+          resetIdleTimer();
+          ttftStr = ((performance.now() - reqStart) / 1000).toFixed(2) + "s";
+          chunkCount = 1;
+          handleParts(data?.candidates?.[0], data?.usageMetadata, data?.promptFeedback);
+          if (onMetrics) {
+            onMetrics({ ttft: ttftStr, chunks: chunkCount, chars: textChars, usage: lastUsage });
+          }
+        } else {
+          currentPhase = "Warte auf ersten Stream-Chunk";
+          if (onPhase) onPhase("Warte auf Stream...");
+          if (!resp.body || typeof resp.body.getReader !== "function") {
+            throw new Error("Browser liefert keinen ReadableStream für SSE.");
+          }
 
-          const lines = buffer.split("\n");
-          buffer = lines.pop() || "";
+          const reader = resp.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let buffer = "";
 
-          for (const rawLine of lines) {
-            const line = rawLine.trim();
-            if (!line.startsWith("data:")) continue;
+          const processSseLine = (rawLine) => {
+            const line = rawLine.replace(/\r$/, "").trim();
+            if (!line.startsWith("data:")) return;
             const jsonStr = line.slice(5).trim();
-            if (!jsonStr || jsonStr === "[DONE]") continue;
+            if (!jsonStr || jsonStr === "[DONE]") return;
 
             try {
               const chunk = JSON.parse(jsonStr);
               chunkCount++;
-              const cand = chunk?.candidates?.[0];
-              if (cand?.finishReason) lastFinishReason = cand.finishReason;
-              if (chunk?.usageMetadata) lastUsage = chunk.usageMetadata;
-
-              const parts = cand?.content?.parts || [];
-              for (const part of parts) {
-                if (part.thought) {
-                  thoughtChars += (part.text || "").length;
-                } else if (part.text) {
-                  outEl.textContent += part.text;
-                }
-              }
               if (chunkCount === 1) {
-                const ttft = ((performance.now() - startTime) / 1000).toFixed(2);
-                appendAiLog(`Erster Stream-Chunk nach ${ttft}s empfangen.`);
+                ttftStr = ((performance.now() - reqStart) / 1000).toFixed(2) + "s";
+                appendAiLog(`Erster Stream-Chunk nach ${ttftStr} empfangen.`);
+              }
+              handleParts(chunk?.candidates?.[0], chunk?.usageMetadata, chunk?.promptFeedback);
+              if (onMetrics) {
+                onMetrics({ ttft: ttftStr, chunks: chunkCount, chars: textChars, usage: lastUsage });
               }
             } catch (parseErr) {
               appendAiLog(`Chunk-Parse-Hinweis: ${parseErr.message}`, "warn");
             }
+          };
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            receivedAnyBytes = true;
+            resetIdleTimer();
+            buffer += decoder.decode(value, { stream: true });
+
+            const lines = buffer.split("\n");
+            buffer = lines.pop() || "";
+            for (const rawLine of lines) {
+              processSseLine(rawLine);
+            }
+          }
+          buffer += decoder.decode();
+          if (buffer.trim()) {
+            for (const rawLine of buffer.split("\n")) {
+              processSseLine(rawLine);
+            }
           }
         }
 
-        const totalSec = ((performance.now() - startTime) / 1000).toFixed(2);
+        const totalSec = ((performance.now() - reqStart) / 1000).toFixed(2);
+        const effectiveFinish = lastFinishReason || blockReason || "STOP";
         const usageStr = lastUsage
-          ? `Tokens: in=${lastUsage.promptTokenCount ?? "?"}, out=${lastUsage.candidatesTokenCount ?? "?"}, thought=${lastUsage.thoughtsTokenCount ?? 0}`
+          ? `Tokens: in=${lastUsage.promptTokenCount ?? "?"}, thought=${lastUsage.thoughtsTokenCount ?? 0}, out=${lastUsage.candidatesTokenCount ?? "?"}`
           : "Keine Token-Metadaten";
         appendAiLog(
-          `Stream beendet in ${totalSec}s · Chunks: ${chunkCount} · Finish: ${lastFinishReason || "STOP"} · ${usageStr}`,
-          outEl.textContent ? "ok" : "warn"
+          `Antwort beendet in ${totalSec}s · Chunks: ${chunkCount} · Zeichen: ${textChars} (Gedanken: ${thoughtChars}) · Finish: ${effectiveFinish} · ${usageStr}`,
+          textChars > 0 ? "ok" : "warn"
         );
 
-        if (!outEl.textContent.trim()) {
-          throw new Error(`Leere Antwort von ${model} (FinishReason: ${lastFinishReason || "unbekannt"}).`);
+        if (!textChars) {
+          const emptyErr = new Error(
+            `Keine Textausgabe von ${model} (FinishReason: ${effectiveFinish}).`
+          );
+          emptyErr.finishReason = effectiveFinish;
+          throw emptyErr;
         }
 
-        setStoryStateBadge("Fertig", "ok");
-        statusEl.textContent = `Fertig mit ${model} in ${totalSec}s.`;
+        return {
+          totalSec,
+          ttftStr,
+          chunkCount,
+          textChars,
+          thoughtChars,
+          lastUsage,
+          finishReason: effectiveFinish,
+        };
       } catch (err) {
+        if (abortReason) {
+          const abortedErr = new Error(
+            abortReason === "USER_ABORT" ? "Manuell abgebrochen" : `Timeout (${abortReason})`
+          );
+          abortedErr.code = abortReason;
+          throw abortedErr;
+        }
         if (err.name === "AbortError") {
+          const abortedErr = new Error("Anfrage abgebrochen");
+          abortedErr.code = "USER_ABORT";
+          throw abortedErr;
+        }
+        throw err;
+      } finally {
+        clearTimeout(idleTimer);
+        clearTimeout(totalTimer);
+        clearInterval(heartbeatTimer);
+        if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+      }
+    }
+
+    async function generateStoryWithGemini() {
+      const apiKey = document.getElementById("gemini-api-key").value.trim();
+      const selectedModel = document.getElementById("gemini-model").value;
+      const thinkingMode = document.getElementById("gemini-thinking").value;
+      const selectedTransport = document.getElementById("gemini-transport").value;
+      const idleTimeoutSec = Number(document.getElementById("gemini-timeout").value) || 45;
+      const autoFallback = document.getElementById("gemini-auto-fallback").checked;
+      const includeThoughts = document.getElementById("gemini-include-thoughts").checked;
+
+      const statusEl = document.getElementById("story-status");
+      const errEl = document.getElementById("story-error");
+      const outWrap = document.getElementById("story-output-wrap");
+      const outEl = document.getElementById("story-output");
+      const thoughtsWrap = document.getElementById("story-thoughts-wrap");
+      const thoughtsEl = document.getElementById("story-thoughts");
+      const thoughtsCharsEl = document.getElementById("story-thoughts-chars");
+      const btn = document.getElementById("btn-generate-story");
+      const testBtn = document.getElementById("btn-test-gemini");
+      const abortBtn = document.getElementById("btn-abort-story");
+      const timerEl = document.getElementById("story-timer");
+
+      errEl.classList.add("hidden");
+      errEl.innerHTML = "";
+
+      if (!apiKey) {
+        const diag = {
+          title: "Kein Gemini API Key vorhanden",
+          advice: "Bitte gib zuerst deinen kostenlosen API Key von aistudio.google.com/apikey ein.",
+        };
+        showDiagnosisBox(diag);
+        setStoryStateBadge("Kein Key", "err");
+        updateTelemetry({ phase: "Kein Key" });
+        return;
+      }
+
+      try {
+        localStorage.setItem("gemini_api_key", apiKey);
+        localStorage.setItem("gemini_model", selectedModel);
+        localStorage.setItem("gemini_transport", selectedTransport);
+        localStorage.setItem("gemini_thinking", thinkingMode);
+        localStorage.setItem("gemini_timeout", String(idleTimeoutSec));
+      } catch (_) {}
+
+      const prompt = buildStoryPrompt();
+      currentStoryAbort = new AbortController();
+      const overallStart = performance.now();
+      timerEl.textContent = "0.0s";
+      clearInterval(storyTimerInterval);
+      storyTimerInterval = setInterval(() => {
+        const sec = ((performance.now() - overallStart) / 1000).toFixed(1) + "s";
+        timerEl.textContent = sec;
+        document.getElementById("kpi-elapsed").textContent = sec;
+      }, 100);
+
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+      testBtn.disabled = true;
+      testBtn.classList.add("opacity-60");
+      abortBtn.classList.remove("hidden");
+
+      outEl.textContent = "";
+      outWrap.classList.remove("hidden");
+      thoughtsEl.textContent = "";
+      thoughtsCharsEl.textContent = "0";
+      thoughtsWrap.classList.add("hidden");
+      updateTelemetry({ phase: "Startet", elapsed: "0.0s", ttft: "–", chunks: 0, chars: 0, usage: null });
+
+      // Versuchs-Queue zusammenstellen (Primär + optionale Auto-Fallbacks, max 3 Versuche)
+      const attempts = [{ model: selectedModel, transport: selectedTransport, thinking: thinkingMode }];
+      if (autoFallback) {
+        if (selectedTransport === "sse") {
+          attempts.push({ model: selectedModel, transport: "unary", thinking: thinkingMode, skipOn429: true });
+        }
+        for (const fbModel of FREE_TIER_FALLBACK_ORDER) {
+          if (fbModel !== selectedModel) {
+            attempts.push({
+              model: fbModel,
+              transport: selectedTransport,
+              thinking: fbModel === "gemini-3.5-flash-lite" ? "minimal" : "low",
+            });
+          }
+        }
+      }
+
+      const maxAttempts = autoFallback ? 3 : 1;
+      let attemptCount = 0;
+      let bestPartialText = "";
+      let lastError = null;
+      let lastDiag = null;
+      let succeeded = false;
+
+      try {
+        for (let i = 0; i < attempts.length && attemptCount < maxAttempts; i++) {
+          const att = attempts[i];
+          if (att.skipOn429 && lastError?.status === 429) {
+            continue;
+          }
+          attemptCount++;
+
+          if (attemptCount > 1) {
+            const backoffMs = lastError?.status === 429 ? 3000 : 1500;
+            setStoryStateBadge(`Fallback ${attemptCount}/${maxAttempts}...`, "warn");
+            updateTelemetry({ phase: `Fallback (${att.model})` });
+            statusEl.textContent = `Versuch ${attemptCount}: Wechsle zu ${att.model} (${att.transport}) in ${(backoffMs / 1000).toFixed(1)}s...`;
+            appendAiLog(`Auto-Fallback ${attemptCount}/${maxAttempts}: ${att.model} (${att.transport}) nach ${backoffMs}ms Pause`, "warn");
+            await sleepWithSignal(backoffMs, currentStoryAbort.signal);
+          }
+
+          setStoryStateBadge("Verbinde...", "active");
+          statusEl.textContent = `Sende Anfrage an ${att.model} (${att.transport === "sse" ? "Live-Stream" : "Standard-Request"})...`;
+
+          let currentRunText = "";
+          thoughtsEl.textContent = "";
+          thoughtsCharsEl.textContent = "0";
+          let clearedOutForAttempt = false;
+
+          try {
+            const result = await executeGeminiRequest({
+              apiKey,
+              model: att.model,
+              prompt,
+              thinkingMode: att.thinking,
+              includeThoughts,
+              transport: att.transport,
+              idleTimeoutSec,
+              externalSignal: currentStoryAbort.signal,
+              onPhase: (phase) => {
+                setStoryStateBadge(phase.includes("Stream") ? "Streamt..." : "Aktiv...", "active");
+                updateTelemetry({ phase });
+                if (phase.includes("Denkt")) {
+                  statusEl.textContent = `${att.model} denkt nach (Gedanken laufen live)...`;
+                } else if (phase.includes("Streamt")) {
+                  statusEl.textContent = `${att.model} schreibt die Geschichte...`;
+                }
+              },
+              onThoughtChunk: (t, totalThoughtChars) => {
+                thoughtsWrap.classList.remove("hidden");
+                thoughtsEl.textContent += t;
+                thoughtsCharsEl.textContent = String(totalThoughtChars);
+                thoughtsEl.scrollTop = thoughtsEl.scrollHeight;
+              },
+              onTextChunk: (t) => {
+                if (!clearedOutForAttempt) {
+                  outEl.textContent = "";
+                  clearedOutForAttempt = true;
+                }
+                currentRunText += t;
+                outEl.textContent += t;
+                if (currentRunText.length > bestPartialText.length) {
+                  bestPartialText = currentRunText;
+                }
+              },
+              onMetrics: (m) => updateTelemetry(m),
+            });
+
+            succeeded = true;
+            setStoryStateBadge("Fertig", "ok");
+            updateTelemetry({ phase: "Fertig" });
+            statusEl.textContent = `Fertig mit ${att.model} (${att.transport}) in ${result.totalSec}s.`;
+            break;
+          } catch (err) {
+            lastError = err;
+            lastDiag = diagnoseGeminiError({
+              status: err.status || 0,
+              message: err.message,
+              code: err.code || "",
+              finishReason: err.finishReason || "",
+              model: att.model,
+              transport: att.transport,
+            });
+            appendAiLog(`Versuch ${attemptCount} fehlgeschlagen (${att.model}): ${lastDiag.title}`, err.code === "USER_ABORT" ? "warn" : "err");
+
+            if (!lastDiag.retryable || !autoFallback || err.code === "USER_ABORT") {
+              break;
+            }
+          }
+        }
+
+        if (!succeeded) {
+          if (bestPartialText) {
+            outEl.textContent = bestPartialText;
+            outWrap.classList.remove("hidden");
+          } else {
+            outWrap.classList.add("hidden");
+          }
+
+          if (lastError?.code === "USER_ABORT") {
+            setStoryStateBadge("Abgebrochen", "warn");
+            updateTelemetry({ phase: "Abgebrochen" });
+            statusEl.textContent = bestPartialText
+              ? "Abgebrochen — bisher empfangener Teiltext bleibt sichtbar."
+              : "Anfrage manuell abgebrochen.";
+            if (bestPartialText) {
+              showDiagnosisBox(
+                { title: "Teilweise Ausgabe erhalten", advice: "Anfrage abgebrochen, der bisher gestreamte Text wurde behalten." },
+                null,
+                true
+              );
+            }
+          } else if (lastDiag) {
+            setStoryStateBadge("Fehler", "err");
+            updateTelemetry({ phase: "Fehler" });
+            statusEl.textContent = "";
+            showDiagnosisBox(lastDiag, lastError?.rawDetail || lastError?.message, false);
+          }
+        }
+      } catch (outerErr) {
+        if (outerErr?.code === "USER_ABORT") {
           setStoryStateBadge("Abgebrochen", "warn");
+          updateTelemetry({ phase: "Abgebrochen" });
           statusEl.textContent = "Anfrage manuell abgebrochen.";
-          appendAiLog("Anfrage vom Benutzer abgebrochen (AbortController).", "warn");
         } else {
           setStoryStateBadge("Fehler", "err");
-          errEl.textContent = `Gemini API Fehler: ${err.message}`;
-          errEl.classList.remove("hidden");
-          statusEl.textContent = "";
-          appendAiLog(`Abbruch/Fehler: ${err.message}`, "err");
+          updateTelemetry({ phase: "Fehler" });
+          showDiagnosisBox(
+            diagnoseGeminiError({ message: outerErr.message, model: selectedModel, transport: selectedTransport }),
+            outerErr.message
+          );
         }
       } finally {
         clearInterval(storyTimerInterval);
         currentStoryAbort = null;
         btn.disabled = false;
         btn.classList.remove("opacity-60");
+        testBtn.disabled = false;
+        testBtn.classList.remove("opacity-60");
         abortBtn.classList.add("hidden");
       }
     }
 
-    // Gespeicherten Key laden
+    async function testGeminiConnection() {
+      const apiKey = document.getElementById("gemini-api-key").value.trim();
+      const selectedModel = document.getElementById("gemini-model").value;
+      const errEl = document.getElementById("story-error");
+      const statusEl = document.getElementById("story-status");
+      const testBtn = document.getElementById("btn-test-gemini");
+      const genBtn = document.getElementById("btn-generate-story");
+
+      errEl.classList.add("hidden");
+      errEl.innerHTML = "";
+
+      if (!apiKey) {
+        showDiagnosisBox({
+          title: "Kein Gemini API Key vorhanden",
+          advice: "Bitte gib zuerst deinen API Key ein, bevor du die Verbindung testest.",
+        });
+        setStoryStateBadge("Kein Key", "err");
+        return;
+      }
+
+      try {
+        localStorage.setItem("gemini_api_key", apiKey);
+      } catch (_) {}
+
+      testBtn.disabled = true;
+      testBtn.classList.add("opacity-60");
+      genBtn.disabled = true;
+      genBtn.classList.add("opacity-60");
+      setStoryStateBadge("Teste API...", "active");
+      updateTelemetry({ phase: "API-Test", ttft: "–", chunks: 0, chars: 0, usage: null });
+      statusEl.textContent = `Prüfe API Key & Modell '${selectedModel}'...`;
+
+      const t0 = performance.now();
+      const ctrl = new AbortController();
+      const testTimer = setTimeout(() => ctrl.abort(), 15000);
+
+      try {
+        appendAiLog("API-Test Schritt 1/2: GET v1beta/models?pageSize=100");
+        const listResp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(apiKey)}`,
+          { method: "GET", signal: ctrl.signal }
+        );
+        const listElapsed = Math.round(performance.now() - t0);
+        appendAiLog(`Modell-Liste: HTTP ${listResp.status} in ${listElapsed}ms`, listResp.ok ? "ok" : "err");
+
+        if (!listResp.ok) {
+          const txt = await listResp.text();
+          const err = new Error(txt);
+          err.status = listResp.status;
+          err.rawDetail = txt;
+          throw err;
+        }
+
+        const listData = await listResp.json();
+        const availableNames = new Set((listData.models || []).map((m) => String(m.name || "").replace(/^models\//, "")));
+        const checkedModels = Object.keys(GEMINI_MODEL_CONFIG).map(
+          (m) => `${m}: ${availableNames.has(m) ? "verfügbar" : "nicht gelistet"}`
+        );
+        appendAiLog(`Verfügbare Modelle laut Key -> ${checkedModels.join(" | ")}`);
+
+        appendAiLog(`API-Test Schritt 2/2: Ping an ${selectedModel} ("Antworte exakt mit: OK")`);
+        const cfg = GEMINI_MODEL_CONFIG[selectedModel] || { fallbackForMinimal: "LOW" };
+        const pingPayload = {
+          contents: [{ role: "user", parts: [{ text: "Antworte exakt mit: OK" }] }],
+          generationConfig: {
+            maxOutputTokens: 64,
+            thinkingConfig: { thinkingLevel: cfg.fallbackForMinimal },
+          },
+        };
+        const tPing = performance.now();
+        const pingResp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pingPayload),
+            signal: ctrl.signal,
+          }
+        );
+        const pingMs = Math.round(performance.now() - tPing);
+        appendAiLog(`Modell-Ping (${selectedModel}): HTTP ${pingResp.status} in ${pingMs}ms`, pingResp.ok ? "ok" : "err");
+
+        if (!pingResp.ok) {
+          const txt = await pingResp.text();
+          let msg = `HTTP ${pingResp.status}`;
+          try {
+            msg = JSON.parse(txt)?.error?.message || msg;
+          } catch (_) {}
+          const err = new Error(msg);
+          err.status = pingResp.status;
+          err.rawDetail = txt;
+          throw err;
+        }
+
+        const pingData = await pingResp.json();
+        const replyText = (pingData?.candidates?.[0]?.content?.parts || [])
+          .filter((p) => !p.thought)
+          .map((p) => p.text || "")
+          .join("")
+          .trim();
+
+        setStoryStateBadge("API OK", "ok");
+        updateTelemetry({
+          phase: "Test OK",
+          elapsed: ((performance.now() - t0) / 1000).toFixed(2) + "s",
+          ttft: `${pingMs}ms`,
+          chunks: 1,
+          chars: replyText.length,
+          usage: pingData.usageMetadata || null,
+        });
+        statusEl.textContent = `Verbindung OK (${selectedModel} antwortete in ${pingMs}ms: "${replyText || "OK"}").`;
+        appendAiLog(`API-Test erfolgreich: ${selectedModel} antwortete "${replyText}" in ${pingMs}ms.`, "ok");
+      } catch (err) {
+        const diag = diagnoseGeminiError({
+          status: err.status || 0,
+          message: err.name === "AbortError" ? "API-Test Timeout nach 15s" : err.message,
+          code: err.name === "AbortError" ? "CONNECT_TIMEOUT" : "",
+          model: selectedModel,
+          transport: "unary",
+        });
+        setStoryStateBadge("Test Fehler", "err");
+        updateTelemetry({ phase: "Test Fehler" });
+        statusEl.textContent = "";
+        showDiagnosisBox(diag, err.rawDetail || err.message);
+        appendAiLog(`API-Test fehlgeschlagen: ${diag.title}`, "err");
+      } finally {
+        clearTimeout(testTimer);
+        testBtn.disabled = false;
+        testBtn.classList.remove("opacity-60");
+        genBtn.disabled = false;
+        genBtn.classList.remove("opacity-60");
+      }
+    }
+
+    // Gespeicherte Einstellungen laden
     try {
       const savedKey = localStorage.getItem("gemini_api_key");
       if (savedKey) document.getElementById("gemini-api-key").value = savedKey;
+
+      const restoreSelect = (id, storageKey) => {
+        const val = localStorage.getItem(storageKey);
+        const sel = document.getElementById(id);
+        if (val && sel && Array.from(sel.options).some((o) => o.value === val)) {
+          sel.value = val;
+        }
+      };
+      restoreSelect("gemini-model", "gemini_model");
+      restoreSelect("gemini-transport", "gemini_transport");
+      restoreSelect("gemini-thinking", "gemini_thinking");
+      restoreSelect("gemini-timeout", "gemini_timeout");
     } catch (_) {}
 
     document.getElementById("btn-generate-story").addEventListener("click", generateStoryWithGemini);
+    document.getElementById("btn-test-gemini").addEventListener("click", testGeminiConnection);
     document.getElementById("btn-abort-story").addEventListener("click", () => {
       if (currentStoryAbort) currentStoryAbort.abort();
     });
+    document.getElementById("btn-copy-log").addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        const lines = Array.from(document.getElementById("ai-log-list").children).map((el) => el.textContent);
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const statusEl = document.getElementById("story-status");
+        statusEl.textContent = "KI-Log in Zwischenablage kopiert!";
+        setTimeout(() => (statusEl.textContent = ""), 2000);
+      } catch (_) {}
+    });
     document.getElementById("btn-clear-log").addEventListener("click", (e) => {
       e.preventDefault();
+      e.stopPropagation();
       document.getElementById("ai-log-list").innerHTML = "<div>Log geleert.</div>";
     });
 
